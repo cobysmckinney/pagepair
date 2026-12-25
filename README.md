@@ -1,6 +1,6 @@
 # Pagepair
 
-[Try the migration check](https://cobysmckinney.github.io/pagepair/)
+[Try the migration check](https://cobysmckinney.github.io/pagepair/) · [Read the one-page example report (PDF)](https://cobysmckinney.github.io/pagepair/example/review.pdf)
 
 Compare two saved HTML pages in a browser before moving to a new site or changing a template. The built-in example has three deliberate changes. Expand each finding for a suggested follow-up, or export the findings as a CSV file.
 
@@ -21,7 +21,17 @@ The tool compares static source. Verify actual redirects, rendered navigation, f
 ## Reproduce the example
 
 1. Load the example. The results show a new indexing restriction, a missing quote link and a path with an extra slash.
-2. Copy all the current HTML to the new panel, compare again and check for zero findings.
+2. Leave the current page as it is and paste the revised markup below into the new panel. Compare again. The second pass should return zero findings.
 3. Restore the example and export the CSV. The file should include three rows plus a header.
+
+```html
+<title>Garden fences</title>
+<meta name="robots" content="index,follow">
+<h1>Garden fences</h1>
+<a href="https://example.org/fences/">Styles</a>
+<a href="/free-quote/">Request a quote</a>
+```
+
+The [example report](example/review.pdf) and its [three source snapshots](example/example.json) use fictional content. The PDF is a prepared example. The browser tool exports CSV.
 
 Built and tested with OpenAI Codex. The demonstration uses fictional content. Inter and Roboto Mono are bundled under the SIL Open Font License. Their license files are in `fonts/`.

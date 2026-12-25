@@ -1,0 +1,15 @@
+{
+  "name": "Garden fences",
+  "baseline": {
+    "url": "https://example.org/",
+    "html": "<title>Garden fences</title>\n<h1>Garden fences</h1>\n<a href=\"/fences/\">Styles</a>\n<a href=\"/free-quote/\">Free quote</a>"
+  },
+  "candidate": {
+    "url": "https://example.org/",
+    "html": "<title>Garden fences</title>\n<meta name=\"robots\" content=\"noindex\">\n<h1>Garden fences</h1>\n<a href=\"https://example.org//fences/\">Styles</a>"
+  },
+  "retest": {
+    "url": "https://example.org/",
+    "html": "<title>Garden fences</title>\n<meta name=\"robots\" content=\"index,follow\">\n<h1>Garden fences</h1>\n<a href=\"https://example.org/fences/\">Styles</a>\n<a href=\"/free-quote/\">Request a quote</a>"
+  }
+}
