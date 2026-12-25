@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'">
+  <meta name="description" content="Compare two local HTML snapshots for page migration issues. Runs in your browser.">
+  <title>Pagepair · Migration check</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="compare.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pages" viewBox="0 0 48 48"><path d="M18 37H2V11l9-8h22v12M18 46V23l9-8h19v31Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="3.5" y="10" width="17" height="12" rx="1"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V2m-7 7 7-7 7 7M2 15v6h20v-6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-7-7 7 7 7-7M2 15v6h20v-6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-8-8 8 8-8 8"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></symbol>
+  <symbol id="fix" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5.5m0 4v.1"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M10.8 3.7a1.35 1.35 0 0 1 2.4 0L22.4 20a1.24 1.24 0 0 1-1.1 1.85H2.7A1.24 1.24 0 0 1 1.6 20ZM12 9v5m0 3.5v.15"/></symbol>
+</svg>
+<header>
+  <div class="wordmark"><svg aria-hidden="true"><use href="#pages"/></svg>Pagepair</div>
+  <div class="local"><svg aria-hidden="true"><use href="#lock"/></svg>Runs locally</div>
+  <button id="load" type="button" class="outline">Load example</button>
+</header>
+<main>
+  <h1>Migration check</h1>
+  <p class="sub">Compare two versions of a page before you publish.</p>
+  <form id="pair" novalidate>
+    <div class="editors">
+      <section class="editor" aria-labelledby="existing">
+        <div class="bar">
+          <h2 id="existing">Current page</h2>
+          <button type="button" class="outline open" aria-label="Open HTML for current page"><svg aria-hidden="true"><use href="#up"/></svg>Open HTML</button>
+          <input class="file" type="file" accept=".html,.htm,text/html" hidden>
+        </div>
+        <input class="url" type="url" autocomplete="off" spellcheck="false" aria-label="Current page URL" placeholder="https://example.org/">
+        <div class="code">
+          <pre aria-hidden="true" class="nums"></pre>
+          <pre aria-hidden="true" class="color"></pre>
+          <textarea maxlength="2097152" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" aria-label="Current page HTML" placeholder="Paste current HTML"></textarea>
+        </div>
+      </section>
+      <section class="editor" aria-labelledby="proposed">
+        <div class="bar">
+          <h2 id="proposed">New page</h2>
+          <button type="button" class="outline open" aria-label="Open HTML for new page"><svg aria-hidden="true"><use href="#up"/></svg>Open HTML</button>
+          <input class="file" type="file" accept=".html,.htm,text/html" hidden>
+        </div>
+        <input class="url" type="url" autocomplete="off" spellcheck="false" aria-label="New page URL" placeholder="https://example.org/">
+        <div class="code">
+          <pre aria-hidden="true" class="nums"></pre>
+          <pre aria-hidden="true" class="color"></pre>
+          <textarea maxlength="2097152" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" aria-label="New page HTML" placeholder="Paste new HTML"></textarea>
+        </div>
+      </section>
+    </div>
+    <div class="actions">
+      <button type="submit" id="run">Compare pages <svg aria-hidden="true"><use href="#right"/></svg></button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <div id="error" role="alert"></div>
+  </form>
+  <section aria-labelledby="results">
+    <div class="report-head">
+      <h2 id="results">Results</h2>
+      <span id="count" role="status"></span>
+      <button id="save" type="button"><svg aria-hidden="true"><use href="#down"/></svg>Export CSV</button>
+    </div>
+    <div id="findings"></div>
+  </section>
+  <footer>
+    <details>
+      <summary>How this check works</summary>
+      <p>Open or paste the two HTML files and enter their original page URLs. The URLs resolve relative links. Pagepair never visits them. Open a finding to see the suggested check.</p>
+      <p>This compares saved HTML only. It cannot see redirects, HTTP headers, scripts that render a page, form delivery or search rankings. It recognizes quote links by English words in their label or path. Check your live workflow separately.</p>
+      <p>Files up to 2 MB each are processed locally. Review the CSV for private content before sharing. The example uses fictional pages.</p>
+    </details>
+  </footer>
+</main>
+</body>
+</html>
